@@ -59,3 +59,17 @@ All notable changes to this project are documented in this file.
   compose a page, review accessibility and add a shadcn/ui component. All
   prompts are marked as pending verification.
 - `docs/ai-kit.md` guide and an AI kit section in `README.md`.
+- Sales invoices view at `/sales/invoices` with a new `InvoicesTable` block,
+  its demo, a link from Sales and documentation.
+- Sales payments received view at `/sales/payments` with a new
+  `PaymentsReceivedList` block, sample payments derived from paid invoices, its
+  demo, a link from Sales and documentation.
+- Sales quotes view at `/sales/quotes` with a new `QuotesTable` block, typed
+  sample quotes, its demo, a link from Sales and documentation.
+- Accounting transactions view at `/accounting/transactions` with a new
+  `TransactionsTable` block, its demo, a link from Accounting and documentation.
+- `min-w-0` on the dashboard content wrapper so wide tables can scroll inside
+  their container instead of overflowing the page at 1024 px.
+- Accounting expenses view at `/accounting/expenses` with a new `ExpensesTable`
+  block (derived from expense transactions), its demo, a link from Accounting
+  and documentation.

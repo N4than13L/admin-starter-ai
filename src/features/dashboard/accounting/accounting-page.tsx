@@ -1,11 +1,13 @@
 import { Landmark, Receipt, TrendingUp, Wallet } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { Link } from 'react-router'
 import { ChartOfAccounts } from '@/components/blocks/accounting/chart-of-accounts'
 import { ProfitLossSummary } from '@/components/blocks/accounting/profit-loss-summary'
 import { ReconciliationSummary } from '@/components/blocks/accounting/reconciliation-summary'
 import { CategoryBreakdown } from '@/components/blocks/dashboard/category-breakdown'
 import { KpiCard } from '@/components/blocks/dashboard/kpi-card'
 import { PageHeader } from '@/components/layout/page-header'
+import { Button } from '@/components/ui/button'
 import { accountingKpis, expensesByCategory } from '@/data/accounting'
 import { accounts } from '@/data/accounts'
 import { profitLossStatement } from '@/data/profit-loss'
@@ -20,7 +22,14 @@ export function AccountingPage() {
       <PageHeader
         title="Accounting"
         description="Profitability, expenses and account reconciliation."
-      />
+      >
+        <Button variant="outline" size="sm" asChild>
+          <Link to="/accounting/transactions">View transactions</Link>
+        </Button>
+        <Button variant="outline" size="sm" asChild>
+          <Link to="/accounting/expenses">View expenses</Link>
+        </Button>
+      </PageHeader>
 
       <section aria-label="Accounting metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {accountingKpis.map((kpi, index) => (

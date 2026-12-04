@@ -1,11 +1,13 @@
 import { AlertTriangle, Clock, DollarSign, Receipt } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { Link } from 'react-router'
 import { CategoryBreakdown } from '@/components/blocks/dashboard/category-breakdown'
 import { KpiCard } from '@/components/blocks/dashboard/kpi-card'
 import { MonthlySalesChart } from '@/components/blocks/dashboard/monthly-sales-chart'
 import { RecentInvoices } from '@/components/blocks/dashboard/recent-invoices'
 import { TopCustomers } from '@/components/blocks/dashboard/top-customers'
 import { PageHeader } from '@/components/layout/page-header'
+import { Button } from '@/components/ui/button'
 import { customers } from '@/data/customers'
 import { invoices } from '@/data/invoices'
 import { monthlyRevenue } from '@/data/monthly-revenue'
@@ -39,7 +41,17 @@ export function SalesPage() {
       <PageHeader
         title="Sales"
         description="Sales performance, invoices and customer ranking."
-      />
+      >
+        <Button variant="outline" size="sm" asChild>
+          <Link to="/sales/invoices">View all invoices</Link>
+        </Button>
+        <Button variant="outline" size="sm" asChild>
+          <Link to="/sales/payments">View payments</Link>
+        </Button>
+        <Button variant="outline" size="sm" asChild>
+          <Link to="/sales/quotes">View quotes</Link>
+        </Button>
+      </PageHeader>
 
       <section aria-label="Sales metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {salesKpis.map((kpi, index) => (

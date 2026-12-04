@@ -20,7 +20,7 @@ export function AppLayout() {
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-6 p-4 md:p-6">
           <Suspense fallback={<PageFallback />}>
             <Outlet />
           </Suspense>

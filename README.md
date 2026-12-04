@@ -58,7 +58,10 @@ Available demos: `/blocks/kpi-card`, `/blocks/recent-transactions`,
 `/blocks/invoice-status`, `/blocks/top-customers`, `/blocks/cash-flow`,
 `/blocks/revenue-expenses-chart`, `/blocks/monthly-sales-chart`,
 `/blocks/category-breakdown`, `/blocks/profit-loss-summary`,
-`/blocks/recent-invoices`, `/blocks/reconciliation-summary`,
+`/blocks/recent-invoices`, `/blocks/invoices-table`,
+`/blocks/payments-received-list`, `/blocks/quotes-table`,
+`/blocks/transactions-table`, `/blocks/expenses-table`,
+`/blocks/reconciliation-summary`,
 `/blocks/chart-of-accounts`, `/blocks/customers-table`,
 `/blocks/suppliers-table` and `/blocks/team-list`.
 

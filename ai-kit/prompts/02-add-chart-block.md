@@ -9,7 +9,7 @@
 
 ## Prompt
 
-````text
+```text
 Add a chart block called <CHART NAME> to this project.
 
 Read the context file first. Then read
@@ -39,7 +39,7 @@ Requirements:
 Before coding, give me a short plan with the chart type, the data shape and the
 props. Wait for my confirmation. After coding, run npm run lint,
 npm run typecheck and npm run build and report the results.
-````
+```
 
 ## Expected result
 

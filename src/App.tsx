@@ -28,9 +28,29 @@ const SalesPage = lazyNamed(
   () => import('@/features/dashboard/sales/sales-page'),
   'SalesPage',
 )
+const InvoicesPage = lazyNamed(
+  () => import('@/features/dashboard/sales/invoices-page'),
+  'InvoicesPage',
+)
+const PaymentsPage = lazyNamed(
+  () => import('@/features/dashboard/sales/payments-page'),
+  'PaymentsPage',
+)
+const QuotesPage = lazyNamed(
+  () => import('@/features/dashboard/sales/quotes-page'),
+  'QuotesPage',
+)
 const AccountingPage = lazyNamed(
   () => import('@/features/dashboard/accounting/accounting-page'),
   'AccountingPage',
+)
+const TransactionsPage = lazyNamed(
+  () => import('@/features/dashboard/accounting/transactions-page'),
+  'TransactionsPage',
+)
+const ExpensesPage = lazyNamed(
+  () => import('@/features/dashboard/accounting/expenses-page'),
+  'ExpensesPage',
 )
 const AdministrationPage = lazyNamed(
   () => import('@/features/dashboard/administration/administration-page'),
@@ -77,6 +97,26 @@ const RecentInvoicesDemo = lazyNamed(
   () => import('@/features/block-demos/recent-invoices-demo'),
   'RecentInvoicesDemo',
 )
+const InvoicesTableDemo = lazyNamed(
+  () => import('@/features/block-demos/invoices-table-demo'),
+  'InvoicesTableDemo',
+)
+const PaymentsReceivedListDemo = lazyNamed(
+  () => import('@/features/block-demos/payments-received-list-demo'),
+  'PaymentsReceivedListDemo',
+)
+const QuotesTableDemo = lazyNamed(
+  () => import('@/features/block-demos/quotes-table-demo'),
+  'QuotesTableDemo',
+)
+const TransactionsTableDemo = lazyNamed(
+  () => import('@/features/block-demos/transactions-table-demo'),
+  'TransactionsTableDemo',
+)
+const ExpensesTableDemo = lazyNamed(
+  () => import('@/features/block-demos/expenses-table-demo'),
+  'ExpensesTableDemo',
+)
 const ReconciliationSummaryDemo = lazyNamed(
   () => import('@/features/block-demos/reconciliation-summary-demo'),
   'ReconciliationSummaryDemo',
@@ -105,7 +145,12 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route index element={<OverviewPage />} />
           <Route path="sales" element={<SalesPage />} />
+          <Route path="sales/invoices" element={<InvoicesPage />} />
+          <Route path="sales/payments" element={<PaymentsPage />} />
+          <Route path="sales/quotes" element={<QuotesPage />} />
           <Route path="accounting" element={<AccountingPage />} />
+          <Route path="accounting/transactions" element={<TransactionsPage />} />
+          <Route path="accounting/expenses" element={<ExpensesPage />} />
           <Route path="administration" element={<AdministrationPage />} />
           <Route path="blocks/kpi-card" element={<KpiCardDemo />} />
           <Route
@@ -138,6 +183,20 @@ export default function App() {
             path="blocks/recent-invoices"
             element={<RecentInvoicesDemo />}
           />
+          <Route
+            path="blocks/invoices-table"
+            element={<InvoicesTableDemo />}
+          />
+          <Route
+            path="blocks/payments-received-list"
+            element={<PaymentsReceivedListDemo />}
+          />
+          <Route path="blocks/quotes-table" element={<QuotesTableDemo />} />
+          <Route
+            path="blocks/transactions-table"
+            element={<TransactionsTableDemo />}
+          />
+          <Route path="blocks/expenses-table" element={<ExpensesTableDemo />} />
           <Route
             path="blocks/reconciliation-summary"
             element={<ReconciliationSummaryDemo />}

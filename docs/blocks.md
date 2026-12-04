@@ -24,7 +24,12 @@ projects. They live in `src/components/blocks`, grouped by area:
 | Monthly sales chart | `src/components/blocks/dashboard/monthly-sales-chart.tsx` | `/blocks/monthly-sales-chart` |
 | Category breakdown | `src/components/blocks/dashboard/category-breakdown.tsx` | `/blocks/category-breakdown` |
 | Recent invoices | `src/components/blocks/dashboard/recent-invoices.tsx` | `/blocks/recent-invoices` |
+| Invoices table | `src/components/blocks/sales/invoices-table.tsx` | `/blocks/invoices-table` |
+| Payments received | `src/components/blocks/sales/payments-received-list.tsx` | `/blocks/payments-received-list` |
+| Quotes table | `src/components/blocks/sales/quotes-table.tsx` | `/blocks/quotes-table` |
 | Profit and loss | `src/components/blocks/accounting/profit-loss-summary.tsx` | `/blocks/profit-loss-summary` |
+| Transactions table | `src/components/blocks/accounting/transactions-table.tsx` | `/blocks/transactions-table` |
+| Expenses table | `src/components/blocks/accounting/expenses-table.tsx` | `/blocks/expenses-table` |
 | Reconciliation | `src/components/blocks/accounting/reconciliation-summary.tsx` | `/blocks/reconciliation-summary` |
 | Chart of accounts | `src/components/blocks/accounting/chart-of-accounts.tsx` | `/blocks/chart-of-accounts` |
 | Customers | `src/components/blocks/administration/customers-table.tsx` | `/blocks/customers-table` |
