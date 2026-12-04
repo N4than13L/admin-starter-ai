@@ -1,0 +1,3 @@
+# Dashboard starter: replace these rules with the ones your deployment needs.
+User-agent: *
+Allow: /

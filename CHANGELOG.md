@@ -1,0 +1,55 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+## Unreleased
+
+### Added
+
+- Vite, React and TypeScript project scaffold.
+- Tailwind CSS v4 with the official Vite plugin.
+- shadcn/ui initialized with the Nova preset (Radix base, Lucide icons).
+- React Router entry point.
+- Light/dark theme helpers in `src/lib/theme.ts`.
+- Folder structure for UI primitives, layout, blocks, dashboard features, data
+  and hooks.
+- Initial documentation: `docs/blocks.md`, `docs/theming.md`,
+  `docs/data-api.md`.
+- Dashboard layout: collapsible sidebar, mobile sheet navigation, header with
+  breadcrumb and light/dark/system theme switcher.
+- Wireframe pages for overview, sales, accounting and administration.
+- Typed sample data for KPIs, monthly revenue, transactions, invoices,
+  customers, suppliers, team members and accounts.
+- Currency, date and percentage formatters in `src/lib/format.ts`.
+- `KpiCard` block with optional icon, change value and trend, plus the
+  `/blocks/kpi-card` demo.
+- `RecentTransactions` block with stacked mobile list, desktop table, status
+  badges and empty state, plus the `/blocks/recent-transactions` demo.
+- Overview KPI cards and transactions now use the real blocks.
+- `InvoiceStatus` block with outstanding total and per-status totals, plus the
+  `/blocks/invoice-status` demo.
+- `TopCustomers` block with ranking, share of total and open balances, plus the
+  `/blocks/top-customers` demo.
+- `CashFlow` block with money in, money out, net flow and closing balance, plus
+  the `/blocks/cash-flow` demo.
+- Overview uses the cash flow and invoice status blocks; Sales uses top
+  customers.
+- Sample cash flow summary in `src/data/cash-flow.ts`.
+- shadcn/ui `chart` primitive with Recharts 3.8.0 (MIT).
+- `RevenueExpensesChart` and `MonthlySalesChart` blocks with accessible
+  summaries, reduced-motion support and their own demos.
+- `CategoryBreakdown` donut block, reused for sales and expenses.
+- `ProfitLossSummary`, `ReconciliationSummary` and `ChartOfAccounts` blocks in
+  `src/components/blocks/accounting` with demos.
+- `CustomersTable`, `SuppliersTable` and `TeamList` blocks in
+  `src/components/blocks/administration` with demos.
+- `RecentInvoices` block with a stacked list on small screens.
+- Sales, accounting and administration pages now use real blocks; the
+  temporary wireframe component was removed.
+- `formatCurrencyCompact`, `formatNumber` and `formatMonth` helpers.
+- `useReducedMotion` hook for chart animations.
+- Sample sales, accounting, profit and loss and reconciliation data.
+- Route-level code splitting with lazy-loaded pages and demos, so the chart
+  library loads only when a page needs it.
+- Meta description in `index.html` and a loading fallback for lazy routes.
+- `public/robots.txt` placeholder for deployments to edit.
