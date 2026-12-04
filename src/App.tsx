@@ -52,9 +52,33 @@ const ExpensesPage = lazyNamed(
   () => import('@/features/dashboard/accounting/expenses-page'),
   'ExpensesPage',
 )
+const ReconciliationPage = lazyNamed(
+  () => import('@/features/dashboard/accounting/reconciliation-page'),
+  'ReconciliationPage',
+)
+const ReportsPage = lazyNamed(
+  () => import('@/features/dashboard/accounting/reports-page'),
+  'ReportsPage',
+)
 const AdministrationPage = lazyNamed(
   () => import('@/features/dashboard/administration/administration-page'),
   'AdministrationPage',
+)
+const CustomersPage = lazyNamed(
+  () => import('@/features/dashboard/administration/customers-page'),
+  'CustomersPage',
+)
+const SuppliersPage = lazyNamed(
+  () => import('@/features/dashboard/administration/suppliers-page'),
+  'SuppliersPage',
+)
+const TeamPage = lazyNamed(
+  () => import('@/features/dashboard/administration/team-page'),
+  'TeamPage',
+)
+const NotFoundPage = lazyNamed(
+  () => import('@/features/not-found/not-found-page'),
+  'NotFoundPage',
 )
 
 const KpiCardDemo = lazyNamed(
@@ -151,7 +175,12 @@ export default function App() {
           <Route path="accounting" element={<AccountingPage />} />
           <Route path="accounting/transactions" element={<TransactionsPage />} />
           <Route path="accounting/expenses" element={<ExpensesPage />} />
+          <Route path="accounting/reconciliation" element={<ReconciliationPage />} />
+          <Route path="accounting/reports" element={<ReportsPage />} />
           <Route path="administration" element={<AdministrationPage />} />
+          <Route path="administration/customers" element={<CustomersPage />} />
+          <Route path="administration/suppliers" element={<SuppliersPage />} />
+          <Route path="administration/team" element={<TeamPage />} />
           <Route path="blocks/kpi-card" element={<KpiCardDemo />} />
           <Route
             path="blocks/recent-transactions"
@@ -214,6 +243,7 @@ export default function App() {
             element={<SuppliersTableDemo />}
           />
           <Route path="blocks/team-list" element={<TeamListDemo />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </TooltipProvider>

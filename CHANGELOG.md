@@ -73,3 +73,19 @@ All notable changes to this project are documented in this file.
 - Accounting expenses view at `/accounting/expenses` with a new `ExpensesTable`
   block (derived from expense transactions), its demo, a link from Accounting
   and documentation.
+- Dedicated bank reconciliation view at `/accounting/reconciliation` reusing the
+  existing `ReconciliationSummary` block, with a link from Accounting.
+- `min-w-0` on `SidebarInset` so wide tables no longer overflow the page
+  horizontally at 1024 px.
+- Accounting reports view at `/accounting/reports` composing the existing profit
+  and loss, cash flow and expense category blocks, with a link from Accounting.
+- Administration customers, suppliers and team views at
+  `/administration/customers`, `/administration/suppliers` and
+  `/administration/team`, reusing the existing blocks and links from
+  Administration.
+- Secondary navigation in the sidebar for Sales, Accounting and Administration
+  subviews, with child labels in the header breadcrumb.
+- Route hardening: 404 page, scroll-to-top and per-route document titles, plus a
+  hierarchical breadcrumb and SPA deployment notes in `README.md`.
+- Wrap `PageHeader` actions on narrow screens so multiple section buttons no
+  longer overflow at 360 px.

@@ -19,13 +19,25 @@ npm run dev
 
 ## Scripts
 
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | Starts the Vite dev server |
-| `npm run build` | Type-checks the project and builds for production |
-| `npm run preview` | Serves the production build locally |
-| `npm run lint` | Runs oxlint |
-| `npm run typecheck` | Runs the TypeScript build check |
+| Script              | What it does                                      |
+| ------------------- | ------------------------------------------------- |
+| `npm run dev`       | Starts the Vite dev server                        |
+| `npm run build`     | Type-checks the project and builds for production |
+| `npm run preview`   | Serves the production build locally               |
+| `npm run lint`      | Runs oxlint                                       |
+| `npm run typecheck` | Runs the TypeScript build check                   |
+
+## Deployment
+
+The app uses client-side routing, so the host must serve `index.html` for any
+path that is not a static file. Otherwise, refreshing or opening a deep link such
+as `/accounting/reports` returns a server 404.
+
+- **Netlify:** add a `_redirects` file with `/* /index.html 200`.
+- **Vercel:** add a rewrite from `/(.*)` to `/index.html`.
+- **Apache (including WAMP):** enable `mod_rewrite` and add a `.htaccess` rule
+  that falls back to `index.html` for non-file requests.
+- **Nginx:** use `try_files $uri $uri/ /index.html;` in the site location.
 
 ## Project structure
 

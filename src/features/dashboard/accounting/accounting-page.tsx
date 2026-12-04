@@ -29,6 +29,12 @@ export function AccountingPage() {
         <Button variant="outline" size="sm" asChild>
           <Link to="/accounting/expenses">View expenses</Link>
         </Button>
+        <Button variant="outline" size="sm" asChild>
+          <Link to="/accounting/reconciliation">View reconciliation</Link>
+        </Button>
+        <Button variant="outline" size="sm" asChild>
+          <Link to="/accounting/reports">View reports</Link>
+        </Button>
       </PageHeader>
 
       <section aria-label="Accounting metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
