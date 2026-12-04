@@ -4,7 +4,7 @@
 
 - Producto: starter "AI-ready" con un dashboard de ejemplo para financiera para pequeñas empresas, pensado para venderse en marketplaces (TemplateMonster, Codester, Payhip, etc.).
 - Stack: Vite, React, TypeScript (modo estricto), Tailwind CSS y shadcn/ui.
-- El producto incluye tres partes: el starter con dashboard, una biblioteca de bloques modulares de copiar y pegar, y un kit de contexto para IA (`CLAUDE.md`, `.cursorrules`, `AGENTS.md` y prompts probados).
+- El producto incluye tres partes: el starter con dashboard, una biblioteca de bloques modulares de copiar y pegar, y un kit de contexto para IA (`CLAUDE.md`, `.cursorrules`, `AGENTS.md` y prompts con verificación).
 - El diseño (wireframes, paleta, tipografía y textos) lo define el autor. El agente implementa y ayuda; no crea la identidad del producto.
 - Tailwind y shadcn/ui son nuevos para el autor. La primera vez que uses un patrón nuevo, explícalo en pocas líneas.
 
@@ -89,7 +89,7 @@ README.md  CREDITS.md  CHANGELOG.md
 ## Kit de contexto para IA
 
 - Mantén `CLAUDE.md`, `.cursorrules` y `AGENTS.md` coherentes entre sí.
-- Cada prompt en `/ai-kit/prompts` lleva: objetivo, texto del prompt, resultado esperado y cómo lo verificó el autor.
+- Cada prompt en `/ai-kit/prompts` lleva: objetivo, texto del prompt, resultado esperado, cómo verificarlo y el estado de verificación del autor.
 - No inventes resultados de pruebas. Marca cada prompt como "pendiente de verificar" hasta que yo lo haya probado.
 
 ## Entrega

@@ -40,8 +40,8 @@ src/
   data/           Typed sample data and the API integration point
   lib/            Utilities, formatting helpers, theme handling
   hooks/          Shared React hooks
-docs/             Guides for blocks, theming and data
-ai-kit/           AI context files and tested prompts
+docs/             Guides for blocks, theming, data and the AI kit
+ai-kit/           AI context files and prompt templates
 ```
 
 ## Theming
@@ -68,6 +68,15 @@ Chart blocks use the shadcn/ui chart component and Recharts (MIT).
 
 Sample data lives in `src/data`. See `docs/data-api.md` for the recommended way
 to replace it with your own backend.
+
+## AI kit
+
+`ai-kit/` contains context files for Claude Code, Cursor and other agents, plus
+prompt templates with a verification checklist. Copy the file for your tool to
+the project root and load it before asking an assistant to change the code.
+
+See `docs/ai-kit.md` for setup and `ai-kit/README.md` for the prompt index. The
+prompts are marked **Pending verification** until the author runs them.
 
 ## Credits
 

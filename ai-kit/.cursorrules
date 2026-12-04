@@ -1,0 +1,128 @@
+# Cursor rules: financial dashboard starter
+
+You are working in an AI-ready starter for small-business finance, built with
+Vite, React, TypeScript, Tailwind CSS, shadcn/ui and Recharts.
+
+You assist the project owner. Do not make design decisions, rewrite large
+sections or invent final copy without approval. Propose a short plan before a
+large change. Do not commit unless asked.
+
+## Stack and commands
+
+- Vite 8, React 19, React Router 8.
+- TypeScript 7, strict mode, no `any`.
+- Tailwind CSS 4, configured in CSS. There is no `tailwind.config.*`.
+- shadcn/ui with the `radix-nova` preset, Lucide icons and the Geist font.
+- Recharts 3 through the shadcn/ui `chart` primitive.
+
+```bash
+npm run dev
+npm run lint
+npm run typecheck
+npm run build
+```
+
+On Windows, use `npm.cmd run <script>` if `npm` is blocked.
+
+## Structure
+
+- `src/components/ui`: generated shadcn/ui primitives. Do not edit without a
+  clear reason.
+- `src/components/layout`: dashboard shell, header, sidebar and page header.
+- `src/components/blocks`: copy-paste blocks grouped by area.
+- `src/features/dashboard`: dashboard pages.
+- `src/features/block-demos`: one demo page per block.
+- `src/data`: typed sample data and the API integration point.
+- `src/lib`: formatting, theme and class-name helpers.
+- `src/hooks`: shared hooks.
+- `docs`: guides. `ai-kit`: context files and prompts.
+
+Routes are registered in `src/App.tsx`. Dashboard routes are `/`, `/sales`,
+`/accounting` and `/administration`. Block demos use `/blocks/<name>`.
+
+## Code rules
+
+- Write code, comments and documentation in English.
+- Type every component prop explicitly.
+- Import types with `import type` (`verbatimModuleSyntax` is on).
+- Use the formatters in `src/lib/format.ts`.
+- Use `cn` from `src/lib/utils.ts` for conditional classes.
+- No `console.log`, secrets, `.env` files or credentials in delivered code.
+
+## Styling
+
+- Use Tailwind utilities and semantic tokens: `bg-background`, `bg-card`,
+  `text-muted-foreground`, `border-border`, `bg-muted`.
+- Chart tokens are `var(--chart-1)` through `var(--chart-5)`.
+- Do not hardcode colors or use inline styles.
+- Add new tokens to `src/index.css` only when needed, and explain why.
+- Build mobile-first. Check 360, 768, 1024 and 1440 px.
+- Keep touch targets at least 44 px and avoid horizontal scrolling.
+- Support light and dark mode from the start.
+
+## Blocks
+
+A block must:
+
+- Live in `src/components/blocks`, grouped by area.
+- Be self-contained and ready to copy into another project.
+- Receive all data through typed props. Never read global state.
+- Never import another block.
+- Start with a comment listing its dependencies.
+- Handle empty data with a clear message when it makes sense.
+- Be responsive, keyboard accessible and screen-reader friendly.
+- Have a demo page in `src/features/block-demos`.
+- Be registered as a lazy route in `src/App.tsx`.
+
+Pages map data from `src/data` to block props. Blocks do not import that data.
+
+## Charts
+
+- Use `src/components/ui/chart.tsx` and Recharts. Do not add another chart
+  library without approval.
+- Use `ChartContainer`, `ChartTooltip` and `ChartTooltipContent`.
+- Type the config with `satisfies ChartConfig`.
+- Use `theme: { light, dark }` when a series needs different colors per mode.
+- Use `useReducedMotion` and pass `isAnimationActive={!reducedMotion}`.
+- Give the chart `role="img"` and a descriptive `aria-label`.
+- Include an `sr-only` table with the plotted values.
+- Format values with `src/lib/format.ts`.
+
+## Data and APIs
+
+- Sample data lives in `src/data` as typed arrays and types.
+- For a real backend, create a typed API layer (for example
+  `src/data/api.ts`), keep the return types identical and replace the imports
+  in the pages.
+- Keep secrets out of the frontend. Only public environment variables belong in
+  the client.
+- Document the endpoint contract in `docs/data-api.md`.
+
+## Accessibility
+
+- Semantic HTML and one `<h1>` per page.
+- Label form controls and give images meaningful `alt` text.
+- Keep focus visible and everything reachable by keyboard.
+- Keep readable contrast in both themes.
+- Respect `prefers-reduced-motion`.
+- Keep the screen-reader summaries on charts.
+
+## Dependencies and documentation
+
+- Do not add a dependency without approval. State name, version and license.
+- Only use licenses that allow commercial use and resale.
+- Keep `CREDITS.md` current.
+- Update `README.md`, `docs/*` and `CHANGELOG.md` when a change affects them.
+
+## Quality gate
+
+Before finishing:
+
+1. Run `npm run lint`.
+2. Run `npm run typecheck`.
+3. Run `npm run build`.
+4. Open the affected routes and check the console.
+5. Test the responsive breakpoints and both themes.
+6. Report what changed and what you verified.
+
+Do not invent test results. If you did not run a check, say so.

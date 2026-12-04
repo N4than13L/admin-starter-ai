@@ -53,3 +53,9 @@ All notable changes to this project are documented in this file.
   library loads only when a page needs it.
 - Meta description in `index.html` and a loading fallback for lazy routes.
 - `public/robots.txt` placeholder for deployments to edit.
+- `ai-kit/` with `README.md`, `CLAUDE.md`, `.cursorrules` and `AGENTS.md` for
+  Claude Code, Cursor and agents that read `AGENTS.md`.
+- Prompt template and six prompts: add a block, add a chart, connect an API,
+  compose a page, review accessibility and add a shadcn/ui component. All
+  prompts are marked as pending verification.
+- `docs/ai-kit.md` guide and an AI kit section in `README.md`.
