@@ -73,7 +73,8 @@ main facts to keep in sync are:
 
 - Versions in `package.json`.
 - Scripts in `package.json`.
-- Routes in `src/App.tsx`.
+- Routes in `src/lib/routes.ts` and `src/App.tsx`.
+- The auth demo scope in `src/features/auth` and `src/features/dashboard/settings`.
 - The block catalogue in `docs/blocks.md`.
 - The API integration point in `docs/data-api.md`.
 - The theme tokens and behaviour in `docs/theming.md`.

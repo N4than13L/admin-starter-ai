@@ -4,6 +4,7 @@ import { ExpensesTable } from '@/components/blocks/accounting/expenses-table'
 import { PageHeader } from '@/components/layout/page-header'
 import { Button } from '@/components/ui/button'
 import { transactions } from '@/data/transactions'
+import { routes } from '@/lib/routes'
 
 const expenses = transactions.filter((transaction) => transaction.type === 'expense')
 
@@ -15,7 +16,7 @@ export function ExpensesPage() {
         description="Recorded expenses across accounts and categories."
       >
         <Button variant="outline" size="sm" asChild>
-          <Link to="/accounting">
+          <Link to={routes.accounting.root}>
             <ArrowLeft className="size-4" aria-hidden="true" />
             Back to accounting
           </Link>

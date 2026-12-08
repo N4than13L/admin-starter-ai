@@ -48,9 +48,10 @@ src/
     layout/       Dashboard shell: sidebar, topbar, theme switcher
     blocks/       Copy-paste blocks grouped by area
   features/
+    auth/         Sign-in, registration and password demo pages
     dashboard/    Dashboard pages composed from blocks
   data/           Typed sample data and the API integration point
-  lib/            Utilities, formatting helpers, theme handling
+  lib/            Utilities, route constants, formatting helpers, theme handling
   hooks/          Shared React hooks
 docs/             Guides for blocks, theming, data and the AI kit
 ai-kit/           AI context files and prompt templates
@@ -78,6 +79,21 @@ Available demos: `/blocks/kpi-card`, `/blocks/recent-transactions`,
 `/blocks/suppliers-table` and `/blocks/team-list`.
 
 Chart blocks use the shadcn/ui chart component and Recharts (MIT).
+
+## Authentication demo
+
+The starter includes presentation-only authentication pages at `/login`,
+`/register`, `/forgot-password` and `/reset-password`, plus a settings area at
+`/settings` with `/settings/profile`, `/settings/security` and
+`/settings/notifications`. The dashboard header has an account menu (Profile,
+Settings and Sign out) driven by the demo record in
+`src/data/current-user.ts`.
+
+There is no session, route guard or backend. Forms validate in the browser and
+show a demo notice on submit. Sign out returns to `/login`; it does not end a
+session because none exists. Connect your own authentication API in
+`src/features/auth` and `src/features/dashboard/settings`; the rest of the app
+does not assume a signed-in user.
 
 ## Connecting your API
 

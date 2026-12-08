@@ -11,6 +11,7 @@ import { Separator } from '@/components/ui/separator'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 import { getNavTrail } from '@/components/layout/navigation'
 import { ThemeToggle } from '@/components/layout/theme-toggle'
+import { UserMenu } from '@/components/layout/user-menu'
 
 export function AppHeader() {
   const { pathname } = useLocation()
@@ -37,8 +38,10 @@ export function AppHeader() {
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <div className="ml-auto">
+      <div className="ml-auto flex items-center gap-1">
         <ThemeToggle />
+        <Separator orientation="vertical" className="mx-1 h-5" />
+        <UserMenu />
       </div>
     </header>
   )

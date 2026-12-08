@@ -4,6 +4,7 @@ import { PaymentsReceivedList } from '@/components/blocks/sales/payments-receive
 import { PageHeader } from '@/components/layout/page-header'
 import { Button } from '@/components/ui/button'
 import { payments } from '@/data/payments'
+import { routes } from '@/lib/routes'
 
 export function PaymentsPage() {
   return (
@@ -13,7 +14,7 @@ export function PaymentsPage() {
         description="Payments recorded for paid invoices."
       >
         <Button variant="outline" size="sm" asChild>
-          <Link to="/sales">
+          <Link to={routes.sales.root}>
             <ArrowLeft className="size-4" aria-hidden="true" />
             Back to sales
           </Link>

@@ -15,6 +15,7 @@ import {
   SidebarRail,
 } from '@/components/ui/sidebar'
 import { isNavItemActive, mainNav } from '@/components/layout/navigation'
+import { routes } from '@/lib/routes'
 
 export function AppSidebar() {
   const { pathname } = useLocation()
@@ -25,7 +26,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <Link to="/">
+              <Link to={routes.overview}>
                 {/* Placeholder brand mark: replace with the product's own logo. */}
                 <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-semibold text-primary-foreground">
                   F

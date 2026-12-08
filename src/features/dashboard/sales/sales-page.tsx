@@ -10,6 +10,7 @@ import { PageHeader } from '@/components/layout/page-header'
 import { Button } from '@/components/ui/button'
 import { customers } from '@/data/customers'
 import { invoices } from '@/data/invoices'
+import { routes } from '@/lib/routes'
 import { monthlyRevenue } from '@/data/monthly-revenue'
 import { salesByCategory, salesKpis } from '@/data/sales'
 import { formatCurrency, formatPercent } from '@/lib/format'
@@ -43,13 +44,13 @@ export function SalesPage() {
         description="Sales performance, invoices and customer ranking."
       >
         <Button variant="outline" size="sm" asChild>
-          <Link to="/sales/invoices">View all invoices</Link>
+          <Link to={routes.sales.invoices}>View all invoices</Link>
         </Button>
         <Button variant="outline" size="sm" asChild>
-          <Link to="/sales/payments">View payments</Link>
+          <Link to={routes.sales.payments}>View payments</Link>
         </Button>
         <Button variant="outline" size="sm" asChild>
-          <Link to="/sales/quotes">View quotes</Link>
+          <Link to={routes.sales.quotes}>View quotes</Link>
         </Button>
       </PageHeader>
 

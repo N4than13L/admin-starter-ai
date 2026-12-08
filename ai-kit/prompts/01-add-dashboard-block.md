@@ -9,7 +9,7 @@
 
 ## Prompt
 
-````text
+```text
 Add a new dashboard block called <BLOCK NAME> to this project.
 
 Read the context file first. Then read two existing blocks in
@@ -30,22 +30,22 @@ Requirements:
 7. Make it responsive, keyboard accessible and correct in light and dark mode.
 8. Add a demo page at src/features/block-demos/<kebab-name>-demo.tsx that passes
    sample data from src/data.
-9. Register the demo as a lazy route at /blocks/<kebab-name> in src/App.tsx,
-   following the existing lazyNamed pattern.
+9. Add the demo path to the `blocks` section of src/lib/routes.ts, then register
+   it as a lazy route in src/App.tsx with the existing lazyNamed pattern.
 10. Update docs/blocks.md and CHANGELOG.md. Update CREDITS.md only if you used a
     new third-party asset.
 
 Before coding, give me a short plan with the file list and the props you
 propose. Wait for my confirmation. After coding, run npm run lint,
 npm run typecheck and npm run build and report the results.
-````
+```
 
 ## Expected result
 
 - New block file with a dependency header comment.
 - Exported props type and named component.
 - New demo page with sample data.
-- Lazy route under `/blocks/<kebab-name>`.
+- Route constant in `src/lib/routes.ts` and a lazy route under `/blocks/<kebab-name>`.
 - Updated `docs/blocks.md` and `CHANGELOG.md`.
 - No new dependency unless it was approved.
 

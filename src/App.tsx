@@ -3,6 +3,8 @@ import type { ComponentType } from 'react'
 import { Route, Routes } from 'react-router'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AppLayout } from '@/components/layout/app-layout'
+import { AuthLayout } from '@/components/layout/auth-layout'
+import { routes } from '@/lib/routes'
 
 function lazyNamed(
   loader: () => Promise<Record<string, ComponentType>>,
@@ -75,6 +77,38 @@ const SuppliersPage = lazyNamed(
 const TeamPage = lazyNamed(
   () => import('@/features/dashboard/administration/team-page'),
   'TeamPage',
+)
+const SettingsPage = lazyNamed(
+  () => import('@/features/dashboard/settings/settings-page'),
+  'SettingsPage',
+)
+const ProfilePage = lazyNamed(
+  () => import('@/features/dashboard/settings/profile-page'),
+  'ProfilePage',
+)
+const SecurityPage = lazyNamed(
+  () => import('@/features/dashboard/settings/security-page'),
+  'SecurityPage',
+)
+const NotificationsPage = lazyNamed(
+  () => import('@/features/dashboard/settings/notifications-page'),
+  'NotificationsPage',
+)
+const LoginPage = lazyNamed(
+  () => import('@/features/auth/login-page'),
+  'LoginPage',
+)
+const RegisterPage = lazyNamed(
+  () => import('@/features/auth/register-page'),
+  'RegisterPage',
+)
+const ForgotPasswordPage = lazyNamed(
+  () => import('@/features/auth/forgot-password-page'),
+  'ForgotPasswordPage',
+)
+const ResetPasswordPage = lazyNamed(
+  () => import('@/features/auth/reset-password-page'),
+  'ResetPasswordPage',
 )
 const NotFoundPage = lazyNamed(
   () => import('@/features/not-found/not-found-page'),
@@ -166,84 +200,133 @@ export default function App() {
   return (
     <TooltipProvider>
       <Routes>
+        <Route element={<AuthLayout />}>
+          <Route path={routes.auth.login} element={<LoginPage />} />
+          <Route path={routes.auth.register} element={<RegisterPage />} />
+          <Route
+            path={routes.auth.forgotPassword}
+            element={<ForgotPasswordPage />}
+          />
+          <Route
+            path={routes.auth.resetPassword}
+            element={<ResetPasswordPage />}
+          />
+        </Route>
         <Route element={<AppLayout />}>
           <Route index element={<OverviewPage />} />
-          <Route path="sales" element={<SalesPage />} />
-          <Route path="sales/invoices" element={<InvoicesPage />} />
-          <Route path="sales/payments" element={<PaymentsPage />} />
-          <Route path="sales/quotes" element={<QuotesPage />} />
-          <Route path="accounting" element={<AccountingPage />} />
-          <Route path="accounting/transactions" element={<TransactionsPage />} />
-          <Route path="accounting/expenses" element={<ExpensesPage />} />
-          <Route path="accounting/reconciliation" element={<ReconciliationPage />} />
-          <Route path="accounting/reports" element={<ReportsPage />} />
-          <Route path="administration" element={<AdministrationPage />} />
-          <Route path="administration/customers" element={<CustomersPage />} />
-          <Route path="administration/suppliers" element={<SuppliersPage />} />
-          <Route path="administration/team" element={<TeamPage />} />
-          <Route path="blocks/kpi-card" element={<KpiCardDemo />} />
+          <Route path={routes.sales.root} element={<SalesPage />} />
+          <Route path={routes.sales.invoices} element={<InvoicesPage />} />
+          <Route path={routes.sales.payments} element={<PaymentsPage />} />
+          <Route path={routes.sales.quotes} element={<QuotesPage />} />
+          <Route path={routes.accounting.root} element={<AccountingPage />} />
           <Route
-            path="blocks/recent-transactions"
+            path={routes.accounting.transactions}
+            element={<TransactionsPage />}
+          />
+          <Route
+            path={routes.accounting.expenses}
+            element={<ExpensesPage />}
+          />
+          <Route
+            path={routes.accounting.reconciliation}
+            element={<ReconciliationPage />}
+          />
+          <Route
+            path={routes.accounting.reports}
+            element={<ReportsPage />}
+          />
+          <Route
+            path={routes.administration.root}
+            element={<AdministrationPage />}
+          />
+          <Route
+            path={routes.administration.customers}
+            element={<CustomersPage />}
+          />
+          <Route
+            path={routes.administration.suppliers}
+            element={<SuppliersPage />}
+          />
+          <Route path={routes.administration.team} element={<TeamPage />} />
+          <Route path={routes.settings.root} element={<SettingsPage />} />
+          <Route path={routes.settings.profile} element={<ProfilePage />} />
+          <Route path={routes.settings.security} element={<SecurityPage />} />
+          <Route
+            path={routes.settings.notifications}
+            element={<NotificationsPage />}
+          />
+          <Route path={routes.blocks.kpiCard} element={<KpiCardDemo />} />
+          <Route
+            path={routes.blocks.recentTransactions}
             element={<RecentTransactionsDemo />}
           />
           <Route
-            path="blocks/invoice-status"
+            path={routes.blocks.invoiceStatus}
             element={<InvoiceStatusDemo />}
           />
-          <Route path="blocks/top-customers" element={<TopCustomersDemo />} />
-          <Route path="blocks/cash-flow" element={<CashFlowDemo />} />
           <Route
-            path="blocks/revenue-expenses-chart"
+            path={routes.blocks.topCustomers}
+            element={<TopCustomersDemo />}
+          />
+          <Route path={routes.blocks.cashFlow} element={<CashFlowDemo />} />
+          <Route
+            path={routes.blocks.revenueExpensesChart}
             element={<RevenueExpensesChartDemo />}
           />
           <Route
-            path="blocks/monthly-sales-chart"
+            path={routes.blocks.monthlySalesChart}
             element={<MonthlySalesChartDemo />}
           />
           <Route
-            path="blocks/category-breakdown"
+            path={routes.blocks.categoryBreakdown}
             element={<CategoryBreakdownDemo />}
           />
           <Route
-            path="blocks/profit-loss-summary"
+            path={routes.blocks.profitLossSummary}
             element={<ProfitLossSummaryDemo />}
           />
           <Route
-            path="blocks/recent-invoices"
+            path={routes.blocks.recentInvoices}
             element={<RecentInvoicesDemo />}
           />
           <Route
-            path="blocks/invoices-table"
+            path={routes.blocks.invoicesTable}
             element={<InvoicesTableDemo />}
           />
           <Route
-            path="blocks/payments-received-list"
+            path={routes.blocks.paymentsReceivedList}
             element={<PaymentsReceivedListDemo />}
           />
-          <Route path="blocks/quotes-table" element={<QuotesTableDemo />} />
           <Route
-            path="blocks/transactions-table"
+            path={routes.blocks.quotesTable}
+            element={<QuotesTableDemo />}
+          />
+          <Route
+            path={routes.blocks.transactionsTable}
             element={<TransactionsTableDemo />}
           />
-          <Route path="blocks/expenses-table" element={<ExpensesTableDemo />} />
           <Route
-            path="blocks/reconciliation-summary"
+            path={routes.blocks.expensesTable}
+            element={<ExpensesTableDemo />}
+          />
+          <Route
+            path={routes.blocks.reconciliationSummary}
             element={<ReconciliationSummaryDemo />}
           />
           <Route
-            path="blocks/chart-of-accounts"
+            path={routes.blocks.chartOfAccounts}
             element={<ChartOfAccountsDemo />}
           />
           <Route
-            path="blocks/customers-table"
+            path={routes.blocks.customersTable}
             element={<CustomersTableDemo />}
           />
           <Route
-            path="blocks/suppliers-table"
+            path={routes.blocks.suppliersTable}
             element={<SuppliersTableDemo />}
           />
-          <Route path="blocks/team-list" element={<TeamListDemo />} />
-          <Route path="*" element={<NotFoundPage />} />
+          <Route path={routes.blocks.teamList} element={<TeamListDemo />} />
+          <Route path={routes.notFound} element={<NotFoundPage />} />
         </Route>
       </Routes>
     </TooltipProvider>

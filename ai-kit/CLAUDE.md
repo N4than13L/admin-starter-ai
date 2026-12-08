@@ -50,10 +50,11 @@ src/
     layout/       Dashboard shell, header, sidebar, page header, theme switch
     blocks/       Copy-paste blocks grouped by area
   features/
+    auth/         Sign-in, registration and password demo pages
     dashboard/    Dashboard pages composed from blocks
     block-demos/  One demo page per block
   data/           Typed sample data and the API integration point
-  lib/            Formatting, theme and class-name helpers
+  lib/            Formatting, theme, class-name helpers and route constants
   hooks/          Shared React hooks
 docs/             Guides for blocks, theming, data and the AI kit
 ai-kit/           This context kit
@@ -161,8 +162,25 @@ Do not add another chart library without approval.
   `src/features/block-demos`.
 - `src/App.tsx` lazy-loads pages and demos with `lazyNamed`.
 - `src/components/layout/app-layout.tsx` provides the `Suspense` fallback.
+- Route paths are centralized in `src/lib/routes.ts`. Add a constant there and
+  reference it from `src/App.tsx`, navigation and internal links instead of
+  hardcoding the path.
 - When you add a route, keep the existing lazy pattern so the chart library
   does not load on every page.
+
+## Authentication demo
+
+- `src/features/auth` contains presentational sign-in, registration and password
+  pages.
+- There is no session, route guard or backend. The forms validate in the browser
+  and show a demo notice on submit.
+- Account pages live in `src/features/dashboard/settings`. `/settings` is an
+  overview that links to profile, security and notifications.
+- The header account menu (`src/components/layout/user-menu.tsx`) reads the demo
+  user from `src/data/current-user.ts`. Sign out returns to `/login` with a
+  notice because there is no session to clear.
+- Connect a real provider in those pages. Do not treat the demo as working auth
+  and do not add fake guards.
 
 ## Theme
 

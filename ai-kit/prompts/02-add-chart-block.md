@@ -32,8 +32,8 @@ Requirements:
    blocks do.
 8. Format axis and tooltip values with the helpers in src/lib/format.ts.
 9. Include an empty state when the data array is empty.
-10. Add a demo page in src/features/block-demos and register it as a lazy route
-    at /blocks/<kebab-name> in src/App.tsx.
+10. Add a demo page in src/features/block-demos, add its path to the `blocks`
+    section of src/lib/routes.ts and register it as a lazy route in src/App.tsx.
 11. Update docs/blocks.md and CHANGELOG.md.
 
 Before coding, give me a short plan with the chart type, the data shape and the
@@ -47,7 +47,7 @@ npm run typecheck and npm run build and report the results.
   `ChartTooltipContent`.
 - Typed chart config with light and dark colors where needed.
 - Reduced-motion support, `role="img"`, `aria-label` and an `sr-only` table.
-- Demo page and lazy route.
+- Demo page, route constant in `src/lib/routes.ts` and lazy route.
 - Updated `docs/blocks.md` and `CHANGELOG.md`.
 
 ## How to verify

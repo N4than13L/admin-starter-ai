@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { expensesByCategory } from '@/data/accounting'
 import { cashFlowSummary } from '@/data/cash-flow'
 import { profitLossStatement } from '@/data/profit-loss'
+import { routes } from '@/lib/routes'
 
 export function ReportsPage() {
   return (
@@ -17,7 +18,7 @@ export function ReportsPage() {
         description="Profit and loss, cash flow and expense breakdown for the current period."
       >
         <Button variant="outline" size="sm" asChild>
-          <Link to="/accounting">
+          <Link to={routes.accounting.root}>
             <ArrowLeft className="size-4" aria-hidden="true" />
             Back to accounting
           </Link>

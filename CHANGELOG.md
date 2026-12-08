@@ -89,3 +89,18 @@ All notable changes to this project are documented in this file.
   hierarchical breadcrumb and SPA deployment notes in `README.md`.
 - Wrap `PageHeader` actions on narrow screens so multiple section buttons no
   longer overflow at 360 px.
+- Centralized route paths in `src/lib/routes.ts`; routes, navigation and internal
+  links now reference the shared constants.
+- AI kit context files and prompts now document the route constants and ask new
+  routes to be added to `src/lib/routes.ts` first.
+- Authentication demo pages at `/login`, `/register`, `/forgot-password` and
+  `/reset-password`, with a dedicated `AuthLayout`, native validation and
+  presentational success states.
+- Account settings at `/settings/profile`, `/settings/security` and
+  `/settings/notifications`, with a Settings section in the sidebar. `/settings`
+  is an overview page that links to each section.
+- Account menu in the dashboard header with Profile, Settings and Sign out. It
+  reads the demo user from `src/data/current-user.ts`; sign out returns to
+  `/login` with a notice and does not clear a session, because none exists.
+- shadcn/ui `field`, `label`, `checkbox` and `switch` primitives. They use the
+  already installed `radix-ui` package, so no new npm dependency was added.

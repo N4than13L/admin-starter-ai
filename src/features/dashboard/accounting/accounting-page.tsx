@@ -13,6 +13,7 @@ import { accounts } from '@/data/accounts'
 import { profitLossStatement } from '@/data/profit-loss'
 import { reconciliationItems } from '@/data/reconciliation'
 import { formatCurrency, formatPercent } from '@/lib/format'
+import { routes } from '@/lib/routes'
 
 const icons: LucideIcon[] = [TrendingUp, Receipt, Wallet, Landmark]
 
@@ -24,16 +25,16 @@ export function AccountingPage() {
         description="Profitability, expenses and account reconciliation."
       >
         <Button variant="outline" size="sm" asChild>
-          <Link to="/accounting/transactions">View transactions</Link>
+          <Link to={routes.accounting.transactions}>View transactions</Link>
         </Button>
         <Button variant="outline" size="sm" asChild>
-          <Link to="/accounting/expenses">View expenses</Link>
+          <Link to={routes.accounting.expenses}>View expenses</Link>
         </Button>
         <Button variant="outline" size="sm" asChild>
-          <Link to="/accounting/reconciliation">View reconciliation</Link>
+          <Link to={routes.accounting.reconciliation}>View reconciliation</Link>
         </Button>
         <Button variant="outline" size="sm" asChild>
-          <Link to="/accounting/reports">View reports</Link>
+          <Link to={routes.accounting.reports}>View reports</Link>
         </Button>
       </PageHeader>
 

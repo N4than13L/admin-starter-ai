@@ -31,14 +31,22 @@ On Windows, use `npm.cmd run <script>` if `npm` is blocked.
 - `src/components/layout`: dashboard shell, header, sidebar and page header.
 - `src/components/blocks`: copy-paste blocks grouped by area.
 - `src/features/dashboard`: dashboard pages.
+- `src/features/auth`: presentational sign-in, registration and password pages.
 - `src/features/block-demos`: one demo page per block.
 - `src/data`: typed sample data and the API integration point.
-- `src/lib`: formatting, theme and class-name helpers.
+- `src/lib`: formatting, theme, class-name helpers and route constants.
 - `src/hooks`: shared hooks.
 - `docs`: guides. `ai-kit`: context files and prompts.
 
 Routes are registered in `src/App.tsx`. Dashboard routes are `/`, `/sales`,
-`/accounting` and `/administration`. Block demos use `/blocks/<name>`.
+`/accounting` and `/administration`. Block demos use `/blocks/<name>`. Route
+paths are centralized in `src/lib/routes.ts`; add a constant there and reference
+it instead of hardcoding paths.
+
+Auth pages are presentational: no session, guard or backend. Account settings
+live in `src/features/dashboard/settings`, with `/settings` as an overview page.
+The header account menu reads `src/data/current-user.ts`; sign out returns to
+`/login`. Do not add fake guards.
 
 ## Code rules
 

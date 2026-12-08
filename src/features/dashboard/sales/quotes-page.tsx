@@ -4,6 +4,7 @@ import { QuotesTable } from '@/components/blocks/sales/quotes-table'
 import { PageHeader } from '@/components/layout/page-header'
 import { Button } from '@/components/ui/button'
 import { quotes } from '@/data/quotes'
+import { routes } from '@/lib/routes'
 
 export function QuotesPage() {
   return (
@@ -13,7 +14,7 @@ export function QuotesPage() {
         description="Quotes with status, validity dates and amounts."
       >
         <Button variant="outline" size="sm" asChild>
-          <Link to="/sales">
+          <Link to={routes.sales.root}>
             <ArrowLeft className="size-4" aria-hidden="true" />
             Back to sales
           </Link>

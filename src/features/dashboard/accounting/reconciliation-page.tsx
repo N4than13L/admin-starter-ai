@@ -4,6 +4,7 @@ import { ReconciliationSummary } from '@/components/blocks/accounting/reconcilia
 import { PageHeader } from '@/components/layout/page-header'
 import { Button } from '@/components/ui/button'
 import { reconciliationItems } from '@/data/reconciliation'
+import { routes } from '@/lib/routes'
 
 export function ReconciliationPage() {
   return (
@@ -13,7 +14,7 @@ export function ReconciliationPage() {
         description="Compare statement and ledger balances by account."
       >
         <Button variant="outline" size="sm" asChild>
-          <Link to="/accounting">
+          <Link to={routes.accounting.root}>
             <ArrowLeft className="size-4" aria-hidden="true" />
             Back to accounting
           </Link>

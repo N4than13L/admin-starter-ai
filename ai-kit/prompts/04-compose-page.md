@@ -25,9 +25,9 @@ Requirements:
 4. Use a responsive grid. Keep the layout mobile-first and avoid horizontal
    scroll.
 5. Show a sensible empty or partial state when a data set is empty.
-6. If this is a new page, register it as a lazy route in src/App.tsx with the
-   existing lazyNamed pattern. If it replaces an existing page, keep the route
-   path.
+6. If this is a new page, add the path to src/lib/routes.ts and register it as a
+   lazy route in src/App.tsx with the existing lazyNamed pattern. If it replaces
+   an existing page, keep the route constant and path.
 7. Do not add a dependency.
 8. Update docs/blocks.md if the page reveals a new block or a new usage pattern,
    and update CHANGELOG.md.

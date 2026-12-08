@@ -11,6 +11,7 @@ import { customers } from '@/data/customers'
 import { suppliers } from '@/data/suppliers'
 import { teamMembers } from '@/data/team'
 import { formatNumber } from '@/lib/format'
+import { routes } from '@/lib/routes'
 
 const icons: LucideIcon[] = [Users, Truck, UserCheck, UserPlus]
 
@@ -62,13 +63,13 @@ export function AdministrationPage() {
         description="Customers, suppliers and team management."
       >
         <Button variant="outline" size="sm" asChild>
-          <Link to="/administration/customers">View customers</Link>
+          <Link to={routes.administration.customers}>View customers</Link>
         </Button>
         <Button variant="outline" size="sm" asChild>
-          <Link to="/administration/suppliers">View suppliers</Link>
+          <Link to={routes.administration.suppliers}>View suppliers</Link>
         </Button>
         <Button variant="outline" size="sm" asChild>
-          <Link to="/administration/team">View team</Link>
+          <Link to={routes.administration.team}>View team</Link>
         </Button>
       </PageHeader>
 
