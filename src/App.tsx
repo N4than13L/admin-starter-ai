@@ -123,6 +123,10 @@ const RecentTransactionsDemo = lazyNamed(
   () => import('@/features/block-demos/recent-transactions-demo'),
   'RecentTransactionsDemo',
 )
+const TableToolbarDemo = lazyNamed(
+  () => import('@/features/block-demos/table-toolbar-demo'),
+  'TableToolbarDemo',
+)
 const InvoiceStatusDemo = lazyNamed(
   () => import('@/features/block-demos/invoice-status-demo'),
   'InvoiceStatusDemo',
@@ -259,6 +263,10 @@ export default function App() {
           <Route
             path={routes.blocks.recentTransactions}
             element={<RecentTransactionsDemo />}
+          />
+          <Route
+            path={routes.blocks.tableToolbar}
+            element={<TableToolbarDemo />}
           />
           <Route
             path={routes.blocks.invoiceStatus}

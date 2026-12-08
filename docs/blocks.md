@@ -35,11 +35,16 @@ projects. They live in `src/components/blocks`, grouped by area:
 | Customers                  | `src/components/blocks/administration/customers-table.tsx`    | `/blocks/customers-table`        |
 | Suppliers                  | `src/components/blocks/administration/suppliers-table.tsx`    | `/blocks/suppliers-table`        |
 | Team                       | `src/components/blocks/administration/team-list.tsx`          | `/blocks/team-list`              |
+| Table toolbar              | `src/components/blocks/shared/table-toolbar.tsx`              | `/blocks/table-toolbar`          |
 
 Chart blocks depend on the shadcn/ui `chart` primitive and Recharts. Copy both
 along with the block, and keep the animation disabled when
 `prefers-reduced-motion` is set (the blocks already do this through
 `src/hooks/use-reduced-motion.ts`).
+
+`TableToolbar` is controlled: the page owns the search and status state and
+passes `onExportFiltered` and `onExportAll`. `src/lib/csv.ts` builds and
+downloads the CSV file.
 
 ## Rules
 

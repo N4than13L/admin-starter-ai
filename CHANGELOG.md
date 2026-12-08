@@ -105,3 +105,13 @@ All notable changes to this project are documented in this file.
   profile page offers the same action in a Sign out card.
 - shadcn/ui `field`, `label`, `checkbox` and `switch` primitives. They use the
   already installed `radix-ui` package, so no new npm dependency was added.
+- Header notifications panel built on the existing shadcn/ui `Sheet` primitive:
+  unread count on the trigger, per-item read markers, "Mark all as read" and a
+  link to notification settings. Records live in `src/data/notifications.ts`.
+- Reusable `TableToolbar` block with search, status filter, result count and CSV
+  export for filtered or all rows. It is wired to the invoices page and has a
+  demo at `/blocks/table-toolbar`; the CSV helpers live in `src/lib/csv.ts`.
+- `--destructive-strong` theme token for text on tinted destructive backgrounds.
+  The `destructive` badge and the destructive dropdown item (for example Sign
+  out) now meet the 4.5:1 contrast target in both themes without changing their
+  size or shape.

@@ -9,6 +9,10 @@ The template ships with typed sample data so the demo works without a backend.
 - Components and blocks receive data through props. They do not import sample
   data directly unless a demo page passes it in.
 - Nothing in the UI performs network requests yet.
+- The header notifications panel reads `src/data/notifications.ts`. Its read
+  state is local to the component; replace that import and the mark-as-read
+  handler in `src/components/layout/notifications-menu.tsx` when you connect a
+  notifications API.
 
 ## Connecting a real API
 

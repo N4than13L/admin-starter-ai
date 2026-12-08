@@ -68,17 +68,22 @@ Every block under `src/components/blocks` is self-contained, typed and has its
 own demo page. See `docs/blocks.md` for the rules and how to copy one.
 
 Available demos: `/blocks/kpi-card`, `/blocks/recent-transactions`,
-`/blocks/invoice-status`, `/blocks/top-customers`, `/blocks/cash-flow`,
-`/blocks/revenue-expenses-chart`, `/blocks/monthly-sales-chart`,
-`/blocks/category-breakdown`, `/blocks/profit-loss-summary`,
-`/blocks/recent-invoices`, `/blocks/invoices-table`,
-`/blocks/payments-received-list`, `/blocks/quotes-table`,
-`/blocks/transactions-table`, `/blocks/expenses-table`,
-`/blocks/reconciliation-summary`,
+`/blocks/table-toolbar`, `/blocks/invoice-status`, `/blocks/top-customers`,
+`/blocks/cash-flow`, `/blocks/revenue-expenses-chart`,
+`/blocks/monthly-sales-chart`, `/blocks/category-breakdown`,
+`/blocks/profit-loss-summary`, `/blocks/recent-invoices`,
+`/blocks/invoices-table`, `/blocks/payments-received-list`,
+`/blocks/quotes-table`, `/blocks/transactions-table`,
+`/blocks/expenses-table`, `/blocks/reconciliation-summary`,
 `/blocks/chart-of-accounts`, `/blocks/customers-table`,
 `/blocks/suppliers-table` and `/blocks/team-list`.
 
 Chart blocks use the shadcn/ui chart component and Recharts (MIT).
+
+`TableToolbar` adds search, a status filter, a result count and CSV export to
+any table. It is controlled: the page owns the filtering state and the export
+handlers. The CSV helpers live in `src/lib/csv.ts`, and the demo at
+`/blocks/table-toolbar` exports either the visible rows or all rows.
 
 ## Authentication demo
 
@@ -95,6 +100,16 @@ show a demo notice on submit. Sign out returns to `/login`; it does not end a
 session because none exists. Connect your own authentication API in
 `src/features/auth` and `src/features/dashboard/settings`; the rest of the app
 does not assume a signed-in user.
+
+## Notifications demo
+
+The dashboard header includes a notifications button that opens a `Sheet` panel
+with an unread count, a "Mark all as read" action and a link to
+`/settings/notifications`. Records come from `src/data/notifications.ts`; read
+state is local to the component, so a reload restores the sample unread items.
+
+To connect your own notifications API, replace the data import and the
+`markAllAsRead` handler in `src/components/layout/notifications-menu.tsx`.
 
 ## Connecting your API
 

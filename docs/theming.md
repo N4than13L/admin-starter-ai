@@ -15,6 +15,12 @@ The theme uses Tailwind CSS v4 tokens defined as CSS custom properties in
 Never hardcode colors in components. If a new color is needed, add a token in
 `src/index.css` and use it through a Tailwind utility.
 
+`--destructive-strong` is a darker (light theme) and lighter (dark theme)
+variant of `--destructive` for text on tinted destructive backgrounds, such as
+the `destructive` badge. Use `text-destructive` on neutral surfaces and
+`text-destructive-strong` only when the background already carries the
+destructive tint.
+
 ## Changing the preset
 
 The project was initialized with the shadcn/ui **Nova** preset

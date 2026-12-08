@@ -46,7 +46,9 @@ it instead of hardcoding paths.
 Auth pages are presentational: no session, guard or backend. Account settings
 live in `src/features/dashboard/settings`, with `/settings` as an overview page.
 The header account menu reads `src/data/current-user.ts`; sign out returns to
-`/login` and is also available from the profile page. Do not add fake guards.
+`/login` and is also available from the profile page. The header notifications
+button opens a `Sheet` fed by `src/data/notifications.ts`; unread state is local.
+Do not add fake guards.
 
 ## Code rules
 
@@ -105,6 +107,8 @@ Pages map data from `src/data` to block props. Blocks do not import that data.
 - Keep secrets out of the frontend. Only public environment variables belong in
   the client.
 - Document the endpoint contract in `docs/data-api.md`.
+- CSV export helpers live in `src/lib/csv.ts` (`toCsv`, `csvFilename`,
+  `downloadCsv`). Escape cells instead of joining strings by hand.
 
 ## Accessibility
 

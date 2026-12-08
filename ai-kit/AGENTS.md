@@ -141,6 +141,8 @@ library without approval.
 - Keep secrets out of the frontend. Call your own backend or a serverless
   function. Only public environment variables belong in the client.
 - Document the endpoint contract in `docs/data-api.md`.
+- CSV export helpers live in `src/lib/csv.ts` (`toCsv`, `csvFilename`,
+  `downloadCsv`). Escape cells instead of joining strings by hand.
 
 ## Routing and loading
 
@@ -166,6 +168,9 @@ library without approval.
   user from `src/data/current-user.ts`. Sign out returns to `/login` with a
   notice because there is no session to clear; the profile page repeats the
   action through `src/hooks/use-sign-out.ts`.
+- The header notifications button opens a `Sheet` panel backed by
+  `src/data/notifications.ts`. Unread state is local to the component; replace
+  the data import and `markAllAsRead` when you connect an API.
 - Connect a real provider in those pages. Do not treat the demo as working auth
   and do not add fake guards.
 

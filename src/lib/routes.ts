@@ -34,6 +34,7 @@ export const routes = {
   blocks: {
     kpiCard: "/blocks/kpi-card",
     recentTransactions: "/blocks/recent-transactions",
+    tableToolbar: "/blocks/table-toolbar",
     invoiceStatus: "/blocks/invoice-status",
     topCustomers: "/blocks/top-customers",
     cashFlow: "/blocks/cash-flow",

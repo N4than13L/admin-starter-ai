@@ -111,6 +111,7 @@ const authPageTitles: Record<string, string> = {
 export const blockDemoTitles: Record<string, string> = {
   [routes.blocks.kpiCard]: "KPI card",
   [routes.blocks.recentTransactions]: "Recent transactions",
+  [routes.blocks.tableToolbar]: "Table toolbar",
   [routes.blocks.invoiceStatus]: "Invoice status",
   [routes.blocks.topCustomers]: "Top customers",
   [routes.blocks.cashFlow]: "Cash flow",
