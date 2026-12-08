@@ -101,6 +101,7 @@ All notable changes to this project are documented in this file.
   is an overview page that links to each section.
 - Account menu in the dashboard header with Profile, Settings and Sign out. It
   reads the demo user from `src/data/current-user.ts`; sign out returns to
-  `/login` with a notice and does not clear a session, because none exists.
+  `/login` with a notice and does not clear a session, because none exists. The
+  profile page offers the same action in a Sign out card.
 - shadcn/ui `field`, `label`, `checkbox` and `switch` primitives. They use the
   already installed `radix-ui` package, so no new npm dependency was added.

@@ -1,4 +1,10 @@
-import { BookOpen, LayoutDashboard, Settings, ShoppingCart, Users } from "lucide-react";
+import {
+  BookOpen,
+  LayoutDashboard,
+  Settings,
+  ShoppingCart,
+  Users,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { routes } from "@/lib/routes";
 

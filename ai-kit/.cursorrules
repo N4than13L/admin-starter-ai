@@ -46,7 +46,7 @@ it instead of hardcoding paths.
 Auth pages are presentational: no session, guard or backend. Account settings
 live in `src/features/dashboard/settings`, with `/settings` as an overview page.
 The header account menu reads `src/data/current-user.ts`; sign out returns to
-`/login`. Do not add fake guards.
+`/login` and is also available from the profile page. Do not add fake guards.
 
 ## Code rules
 

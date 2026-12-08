@@ -1,5 +1,5 @@
 import { ChevronDown, LogOut, Settings, UserRound } from 'lucide-react'
-import { Link, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -12,14 +12,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { currentUser } from '@/data/current-user'
+import { useSignOut } from '@/hooks/use-sign-out'
 import { routes } from '@/lib/routes'
 
 /**
- * Account menu for the demo user. Sign out only leaves the dashboard: there is
- * no session or route guard to clear until you connect your own API.
+ * Account menu for the demo user. Sign out uses the shared demo sign-out hook:
+ * it only leaves the dashboard because there is no session or route guard yet.
  */
 export function UserMenu() {
-  const navigate = useNavigate()
+  const signOut = useSignOut()
 
   return (
     <DropdownMenu>
@@ -69,12 +70,7 @@ export function UserMenu() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem
-          variant="destructive"
-          onSelect={() =>
-            navigate(routes.auth.login, { state: { signedOut: true } })
-          }
-        >
+        <DropdownMenuItem variant="destructive" onSelect={signOut}>
           <LogOut aria-hidden="true" />
           <span>Sign out</span>
         </DropdownMenuItem>

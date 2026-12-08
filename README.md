@@ -87,7 +87,8 @@ The starter includes presentation-only authentication pages at `/login`,
 `/settings` with `/settings/profile`, `/settings/security` and
 `/settings/notifications`. The dashboard header has an account menu (Profile,
 Settings and Sign out) driven by the demo record in
-`src/data/current-user.ts`.
+`src/data/current-user.ts`. The same sign out is available from a card at the
+end of the profile page.
 
 There is no session, route guard or backend. Forms validate in the browser and
 show a demo notice on submit. Sign out returns to `/login`; it does not end a

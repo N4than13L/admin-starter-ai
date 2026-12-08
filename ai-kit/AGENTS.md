@@ -164,7 +164,8 @@ library without approval.
   overview that links to profile, security and notifications.
 - The header account menu (`src/components/layout/user-menu.tsx`) reads the demo
   user from `src/data/current-user.ts`. Sign out returns to `/login` with a
-  notice because there is no session to clear.
+  notice because there is no session to clear; the profile page repeats the
+  action through `src/hooks/use-sign-out.ts`.
 - Connect a real provider in those pages. Do not treat the demo as working auth
   and do not add fake guards.
 
